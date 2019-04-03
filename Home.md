@@ -39,44 +39,44 @@ You can see the effects of combining -XstartOnFirstThread with AWT (even just in
 
 A solution to the above problem could be modularizing away these specific AWT-related calls in the base [PApplet](https://github.com/processing/processing/blob/master/core/src/processing/core/PApplet.java) class in Processing, and performing them only when using the default renderers as a possible way of making Processing compatible with LWJGL and GLFW on Mac. But this would require making changes to how sketch initialization works in the core of Processing. That being said, there are only few places where Processing uses AWT, such as file selection with selectInput() that would need to move to [Surface](https://github.com/processing/processing/blob/master/core/src/processing/core/PSurfaceNone.java), and probably adding a few more methods to handle the init stuff that’s in PApplet.main().
 
-A complete list of AWT imports in PApplet (and their role) is below: 
+A complete list of AWT imports in PApplet (and their role) is provided below: 
 
 * dummy object for backwards compatibility, plus the select methods
-import java.awt.Frame;
+  - import java.awt.Frame;
 
 * before calling settings() to get displayWidth/Height
-import java.awt.DisplayMode;
+  - import java.awt.DisplayMode;
 
 * handleSettings() and displayDensity()
-import java.awt.GraphicsDevice;
-import java.awt.GraphicsEnvironment;
+  - import java.awt.GraphicsDevice;
+  - import java.awt.GraphicsEnvironment;
 
 * used to present the fullScreen() warning about Spaces on OS X
-import javax.swing.JOptionPane;
+  - import javax.swing.JOptionPane;
 
 * inside runSketch() to warn users about headless
-import java.awt.HeadlessException;
-import java.awt.Toolkit;
+  - import java.awt.HeadlessException;
+  - import java.awt.Toolkit;
 
 * used by loadImage()
-import java.awt.Image;
-import java.awt.color.ColorSpace;
-import java.awt.image.BufferedImage;
-import javax.imageio.ImageIO;
+  - import java.awt.Image;
+  - import java.awt.color.ColorSpace;
+  - import java.awt.image.BufferedImage;
+  - import javax.imageio.ImageIO;
 
 * allows us to remove Processing's MediaTracker code
-import javax.swing.ImageIcon;
+  - import javax.swing.ImageIcon;
 
 * used by selectInput(), selectOutput(), selectFolder()
-import java.awt.EventQueue;
-import java.awt.FileDialog;
-import javax.swing.JFileChooser;
+  - import java.awt.EventQueue;
+  - import java.awt.FileDialog;
+  - import javax.swing.JFileChooser;
 
 * set the look and feel, if specified
-import javax.swing.UIManager;
+  - import javax.swing.UIManager;
 
 * used by link()
-import java.awt.Desktop;
+  - import java.awt.Desktop;
 
 * used by desktopFile() method
-import javax.swing.filechooser.FileSystemView;
+  - import javax.swing.filechooser.FileSystemView;
