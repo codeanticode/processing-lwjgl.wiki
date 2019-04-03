@@ -27,7 +27,7 @@ The LWJGL-test project contains two simple test samples, one that is a basic "He
 
 ![image](https://user-images.githubusercontent.com/62246/55507105-faea9600-5624-11e9-97b9-5932a245efe6.png)
 
-## Challenges
+# Challenges
 
 ## GLFW-AWT incompatibility on Mac
 
