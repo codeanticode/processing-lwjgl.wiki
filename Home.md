@@ -81,4 +81,4 @@ A complete list of the Swing/AWT API's used in PAPplet, their role, and associat
 
 ## Using startOnFirstThread 
 
-This will require that we know that the user has specified the GL renderer before starting the sketch. Which means either parsing the code properly or some setting in the PDE. The latter is a no-go, since you want folks to be able to switch renderers.
+This will require to know that the user has specified the GL renderer before starting the sketch, in order to set the startOnFirstThread VM argument (which cannot be set when the sketch the default, AWT, JAVA2D renderer). Which means either [parsing the code properly](https://github.com/processing/processing/blob/master/java/src/processing/mode/java/preproc/PdePreprocessor.java#L370) or adding some setting in the PDE. The latter option is not really feasible, since a basic feature of Processing is to let users to switch renderers as they please.
