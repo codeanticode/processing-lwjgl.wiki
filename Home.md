@@ -39,44 +39,46 @@ You can see the effects of combining -XstartOnFirstThread with AWT (even just in
 
 A solution to the above problem could be modularizing away these specific AWT-related calls in the base [PApplet](https://github.com/processing/processing/blob/master/core/src/processing/core/PApplet.java) class in Processing, and performing them only when using the default renderers as a possible way of making Processing compatible with LWJGL and GLFW on Mac. But this would require making changes to how sketch initialization works in the core of Processing. That being said, there are only few places where Processing uses AWT, such as file selection with selectInput() that would need to move to [Surface](https://github.com/processing/processing/blob/master/core/src/processing/core/PSurfaceNone.java), and probably adding a few more methods to handle the init stuff that’s in PApplet.main().
 
-A complete list of AWT imports in PApplet (and their role) is provided below: 
+A complete list of the Swing/AWT API's used in PAPplet, their role, and associated imports is below: 
 
-* dummy object for backwards compatibility, plus the select methods
+* [Frame dummy](https://github.com/processing/processing/blob/master/core/src/processing/core/PApplet.java#L833) object for backwards compatibility. Replacing/removing this object would break older sketches that use it, but that's probably unavoidable.
   - import java.awt.Frame;
 
-* before calling settings() to get displayWidth/Height
+* AWT's DisplayMode, GraphicsDevice, and GraphicsEnvironment, [to get displayWidth/Height](https://github.com/processing/processing/blob/master/core/src/processing/core/PApplet.java#L969) before calling settings, and [to determine displayDensity](https://github.com/processing/processing/blob/master/core/src/processing/core/PApplet.java#L1170) and list of [available graphic devices](https://github.com/processing/processing/blob/master/core/src/processing/core/PApplet.java#L959). [This comment](https://github.com/mbrlabs/Mundus/issues/5#issuecomment-206436055) in an issue discussing the AWT-LWJGL3 incompatibility suggests that the [libgdx library] has APIs to replace those functions. We don't need to incorporate libgdx into Processing, but perhaps looking into the implementation of those APIs could help in finding replacements for this AWT's graphics querying funcitons.
   - import java.awt.DisplayMode;
-
-* handleSettings() and displayDensity()
   - import java.awt.GraphicsDevice;
   - import java.awt.GraphicsEnvironment;
 
-* used to present the fullScreen() warning about Spaces on OS X
+* [Swing's JOptionPane](https://github.com/processing/processing/blob/master/core/src/processing/core/PApplet.java#L1010) used to present the fullScreen() warning about Spaces on Mac.
   - import javax.swing.JOptionPane;
 
-* inside runSketch() to warn users about headless
+* AWT's Toolkit and HeadlessException [used inside runSketch()](https://github.com/processing/processing/blob/master/core/src/processing/core/PApplet.java#L10715) to warn users about headless.
   - import java.awt.HeadlessException;
   - import java.awt.Toolkit;
 
-* used by loadImage()
+* [Image loading implementation](https://github.com/processing/processing/blob/master/core/src/processing/core/PApplet.java#L5500), relying on AWT's Image, ColorSpace, BufferedImage, ImageIO.
   - import java.awt.Image;
   - import java.awt.color.ColorSpace;
   - import java.awt.image.BufferedImage;
   - import javax.imageio.ImageIO;
 
-* allows us to remove Processing's MediaTracker code
+* Use of Swing's ImageIcon [when loading an image](https://github.com/processing/processing/blob/master/core/src/processing/core/PApplet.java#L5564) that allows to remove Processing's MediaTracker code.
   - import javax.swing.ImageIcon;
 
-* used by selectInput(), selectOutput(), selectFolder()
+* [File(https://github.com/processing/processing/blob/master/core/src/processing/core/PApplet.java#L6568) and [folder](https://github.com/processing/processing/blob/master/core/src/processing/core/PApplet.java#L6656) selection in [selectInput(), selectOutput(), and selectFolder()](https://github.com/processing/processing/blob/master/core/src/processing/core/PApplet.java#L6568), which rely on AWT's EventQueue, FileDialog, and JFileChooser.
   - import java.awt.EventQueue;
   - import java.awt.FileDialog;
   - import javax.swing.JFileChooser;
 
-* set the look and feel, if specified
+* Swing's UIManager [to set the look and feel](https://github.com/processing/processing/blob/master/core/src/processing/core/PApplet.java#L6465).
   - import javax.swing.UIManager;
 
-* used by link()
+* [The implementation of link()](https://github.com/processing/processing/blob/master/core/src/processing/core/PApplet.java#L3432) that opens a web link using AWT's Desktop.
   - import java.awt.Desktop;
 
-* used by desktopFile() method
+* Swing's FileSystemView used by the [desktopFile() method](https://github.com/processing/processing/blob/master/core/src/processing/core/PApplet.java#L8054).
   - import javax.swing.filechooser.FileSystemView;
+
+## Using startOnFirstThread 
+
+This will require that we know that the user has specified the GL renderer before starting the sketch. Which means either parsing the code properly or some setting in the PDE. The latter is a no-go, since you want folks to be able to switch renderers.
