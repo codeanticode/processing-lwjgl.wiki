@@ -65,7 +65,7 @@ A complete list of the Swing/AWT API's used in PAPplet, their role, and associat
 * Use of Swing's ImageIcon [when loading an image](https://github.com/processing/processing/blob/master/core/src/processing/core/PApplet.java#L5564) that allows to remove Processing's MediaTracker code.
   - import javax.swing.ImageIcon;
 
-* [File(https://github.com/processing/processing/blob/master/core/src/processing/core/PApplet.java#L6568) and [folder](https://github.com/processing/processing/blob/master/core/src/processing/core/PApplet.java#L6656) selection in [selectInput(), selectOutput(), and selectFolder()](https://github.com/processing/processing/blob/master/core/src/processing/core/PApplet.java#L6568), which rely on AWT's EventQueue, FileDialog, and JFileChooser.
+* [File](https://github.com/processing/processing/blob/master/core/src/processing/core/PApplet.java#L6568) and [folder](https://github.com/processing/processing/blob/master/core/src/processing/core/PApplet.java#L6656) selection in selectInput(), selectOutput(), and selectFolder(), which rely on AWT's EventQueue, FileDialog, and JFileChooser.
   - import java.awt.EventQueue;
   - import java.awt.FileDialog;
   - import javax.swing.JFileChooser;
